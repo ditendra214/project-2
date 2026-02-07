@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+/* BODY WITH BACKGROUND IMAGE */
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url('forest.jpg') no-repeat center center/cover;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+}
+
+/* OPTIONAL DARK OVERLAY */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.3);
+  z-index: -1;
+}
+
+/* LOGIN BOX (GLASS EFFECT) */
+.login-box {
+  width: 350px;
+  padding: 40px 30px;
+  background: rgba(0, 128, 0, 0.4); /* transparent green */
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+
+/* HEADING */
+.login-box h2 {
+  color: #fff;
+  font-size: 2em;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* FORM GROUP */
+.form-group {
+  position: relative;
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+/* INPUT FIELDS */
+.form-group input {
+  width: 100%;
+  padding: 15px 40px 15px 10px;
+  background: rgba(255,255,255,0.1);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 8px;
+  outline: none;
+  color: #fff;
+  font-size: 1.1em;
+  backdrop-filter: blur(5px);
+  transition: 0.3s;
+}
+
+.form-group input:focus {
+  border-color: #00ff00;
+}
+
+/* FLOATING LABELS */
+.form-group label {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: #ccc;
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+  top: -10px;
+  left: 5px;
+  font-size: 0.8em;
+  color: #00ff00;
+  background: rgba(0,128,0,0.4);
+  padding: 0 5px;
+}
+
+/* ICONS */
+.form-group i {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 1.2em;
+}
+
+/* CHECKBOX & LINKS */
+p {
+  color: #fff;
+  font-size: 0.9em;
+  margin: 10px 0;
+  text-align: center;
+}
+
+p a {
+  color: #00ff00;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 5px;
+}
+
+p a:hover {
+  text-decoration: underline;
+  font-style: italic;
+}
+
+/* LOGIN BUTTON */
+#btn {
+  width: 100%;
+  padding: 15px;
+  border-radius: 40px;
+  border: none;
+  font-size: 1.2em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0,255,0,0.6);
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+#btn:hover {
+  background: rgba(0,255,0,0.9);
+  transform: scale(1.05);
+}
+
+/* RESPONSIVE */
+@media (max-width: 400px) {
+  .login-box {
+    width: 90%;
+    padding: 30px 20px;
+  }
+}
